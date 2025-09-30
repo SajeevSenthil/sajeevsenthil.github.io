@@ -65,7 +65,7 @@ const journeySections: JourneySection[] = [
   {
     title: "Artificial Intelligence Journey",
     description:
-      "My path in AI began with a simple machine learning project: predicting house prices using linear regression. From there, I moved to deep learning, working with CNNs and RNNs, and gradually explored transformers and large language models. This led me into the field of generative AI, retrieval-augmented generation, and more advanced directions like Graph RAG, AI agents, and frameworks such as LangChain. I have also worked with graph-driven AI frameworks like GangGraph MCP and explored automation tools such as n8n within MLOps workflows. Today, I am highly interested in knowledge graphs and their role in building explainable, interconnected AI systems.",
+      "My path in AI began with a simple machine learning project: predicting house prices using linear regression. From there, I moved to deep learning, working with CNNs and RNNs, and gradually explored transformers and large language models. This led me into the field of generative AI, retrieval-augmented generation, and more advanced directions like Graph RAG, AI agents, and frameworks such as LangChain. I have also worked with graph-driven AI frameworks like LangGraph, MCP and explored automation tools such as n8n within MLOps workflows. Today, I am highly interested in knowledge graphs and their role in building explainable, interconnected AI systems.",
     icon: <SiOpenai className="h-6 w-6 text-neutral-900 dark:text-white" />,
   },
   {
