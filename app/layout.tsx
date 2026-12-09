@@ -1,22 +1,30 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Montserrat } from 'next/font/google';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { site } from '@/content/site';
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'totallynotsajeev',
-  description: 'Full Stack Developer & Software Engineer',
+  title: { default: site.name, template: `%s · ${site.name}` },
+  description: site.description,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`${inter.className} bg-black text-white`}>{children}</body>
+    <html lang="en" className={sans.variable}>
+      <body className="flex min-h-screen flex-col font-sans text-base leading-relaxed">
+        <Navbar />
+        <main className="flex flex-1 flex-col">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

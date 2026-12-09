@@ -1,0 +1,561 @@
+/** URL anchor for a project, e.g. 'AmEx Vault' -> 'amex-vault' */
+export const slug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export type Project = {
+  title: string;
+  year: number;
+  /** the one technique at the heart of the project */
+  tag: string;
+  description: string;
+  points: string[];
+  tech: string[];
+  links?: { github?: string; live?: string; paper?: string };
+  /** path under /public; omit to get a typographic plate */
+  image?: string;
+  /** for logos: show the whole image, uncropped, on this colour */
+  imageBg?: string;
+  /** a one-line distinction, e.g. an award */
+  award?: string;
+};
+
+const gh = (repo: string) => `https://github.com/SajeevSenthil/${repo}`;
+
+/** Order here is the order on the site. */
+export const projects: Project[] = [
+  {
+    title: 'Raseed',
+    year: 2025,
+    award: 'Breakthrough Concept Award, Google Agentic AI Day',
+    tag: 'Agentic AI',
+    description:
+      'A multimodal receipt assistant that turns any receipt into structured data, a spending knowledge graph and a Google Wallet pass.',
+    points: [
+      'Specialised agents for ingestion, graph building, warranty reminders and Wallet pass generation, coordinated through a shared Firestore store.',
+      'Ingests image, document, video and audio receipts with Document AI, Gemini 2.5 and Speech-to-Text into structured JSON.',
+      'Auto-classifies items into an entity–relation graph that answers spending questions and surfaces insights.',
+    ],
+    tech: ['Python', 'FastAPI', 'Flutter', 'Gemini 2.5', 'Document AI', 'Firestore', 'Google Wallet API'],
+    links: { github: gh('Raseed') },
+    image: '/raseed.jpg',
+    imageBg: '#ffffff',
+  },
+  {
+    title: 'LegalSphere',
+    year: 2024,
+    award: '3rd Place, Gen AI × Gender Tech Hackathon',
+    tag: 'RAG',
+    description:
+      'A voice-first legal assistant that helps women in India understand their rights in their own language.',
+    points: [
+      'Ask by voice in multiple Indian languages and hear the answer back, using Sarvam AI speech-to-text and text-to-speech.',
+      'Retrieval pipeline embeds queries with BERT to pull the relevant sections from a legal knowledge base.',
+      'Upload a photo of a legal notice and Gemini explains it in plain language with next steps.',
+    ],
+    tech: ['Flutter', 'Dart', 'Sarvam AI', 'Gemini', 'BERT', 'RAG'],
+    links: { github: gh('LegalSphere') },
+    image: '/legalsphere.png',
+    imageBg: '#ffffff',
+  },
+  {
+    title: 'GuruSetu',
+    year: 2026,
+    tag: 'Graph RAG',
+    description:
+      'An academic talent marketplace that matches students with faculty mentors by the meaning of their research skills, not keywords.',
+    points: [
+      'Graph RAG recommender over a Neo4j knowledge graph with Sentence Transformer embeddings, reaching match scores of up to 98% cosine similarity.',
+      'Bidirectional recommendations: students find mentors and faculty discover students across departments.',
+      'Full-stack platform on Next.js and FastAPI with JWT authentication.',
+    ],
+    tech: ['FastAPI', 'Next.js', 'Neo4j', 'Sentence Transformers', 'Graph RAG'],
+    links: { github: gh('Gurusetu'), live: 'https://gurusetu.netlify.app' },
+    image: '/gurusetu.webp',
+    imageBg: '#ffffff',
+  },
+  {
+    title: 'Multilingual Business Entity Resolution',
+    year: 2026,
+    award: 'AIR 132, Amazon ML Challenge 2026',
+    tag: 'Entity Resolution',
+    description: 'Finding the same business across 10M noisy records in the US, India and France.',
+    points: [
+      'Matched 1.73M businesses against 10M records with TF-IDF and fine-tuned multilingual embeddings at 99.88% holdout recall.',
+      'Multi-stage matcher with 56 similarity features, gradient-boosting ensembles and transformer rerankers.',
+      '0.9881 public-leaderboard F0.5, including zero-shot matching for France with no training labels.',
+    ],
+    tech: ['Python', 'XGBoost', 'Transformers', 'TF-IDF'],
+    links: { github: gh('ml-challenge') },
+    image: '/covers/multilingual-business-entity-resolution.svg',
+  },
+  {
+    title: 'GraphStrike',
+    year: 2026,
+    award: 'Finalist, Meta OpenEnv Hackathon',
+    tag: 'Reinforcement Learning',
+    description:
+      'A reinforcement-learning environment where an LLM agent investigates a social network and flags coordinated fake accounts.',
+    points: [
+      'Key signals stay hidden until the agent spends steps to reveal them, so it has to choose what to investigate.',
+      'Each platform has its own flagging threshold, derived from its public transparency reports by a Bayesian policy compiler.',
+      'Trained Qwen2.5-0.5B with GRPO on Instagram, X and Snapchat policies, holding out LinkedIn for evaluation.',
+    ],
+    tech: ['Python', 'OpenEnv', 'GRPO', 'TRL', 'FastAPI', 'Docker'],
+    links: { github: gh('graphstrike'), live: 'https://pandago-training-space.hf.space/' },
+    image: '/covers/graphstrike.svg',
+  },
+  {
+    title: 'AmEx Vault',
+    year: 2026,
+    tag: 'RAG',
+    description:
+      'A card-benefit activation engine that turns passive card benefits into proactive protection: benefit passes, lifecycle monitoring and grounded claim help.',
+    points: [
+      'Knowledge-base service that ingests official benefit policies across India and US programmes into a RAG index.',
+      'Grounded claim assistance that answers only from indexed policy text.',
+      'Designed as a monorepo of services around benefit passes and lifecycle monitoring.',
+    ],
+    tech: ['Python', 'RAG', 'Vector Search'],
+    links: { github: gh('amex-vault') },
+    image: '/covers/amex-vault.svg',
+  },
+  {
+    title: 'PayPool',
+    year: 2026,
+    tag: 'Full Stack',
+    description:
+      'A group-buying platform where independent shops pool wholesale orders, while each keeps control of its own price limit and payment.',
+    points: [
+      'Combines requests from several shops into one supplier delivery run, within the maximum price each buyer sets.',
+      'Every shop approves its exact share and authorises its own PayPal sandbox payment; if one leaves, the rest must approve the new terms.',
+      'Gemini interprets buying requests and explains offers, while backend rules validate every price, quantity and approval.',
+    ],
+    tech: ['Next.js', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'Gemini', 'PayPal API'],
+    links: { github: 'https://github.com/akshayks13/PayPool', live: 'https://paypool-ai.vercel.app' },
+    image: '/paypool-logo.webp',
+    imageBg: '#ffffff',
+  },
+  {
+    title: 'StudyHelper',
+    year: 2025,
+    tag: 'Multi-Agent',
+    description: 'A multi-agent study platform that summarises notes, generates quizzes and tracks progress.',
+    points: [
+      'Upload documents for AI summaries, or generate quizzes from a document or a topic.',
+      'Detailed results with question-by-question breakdowns and saved quiz history.',
+      'Secure sessions stored in the cloud.',
+    ],
+    tech: ['Next.js', 'Python', 'Supabase', 'LLMs'],
+    links: { github: gh('StudyHelper-Frontend') },
+    image: '/studyhelper.png',
+    imageBg: '#000000',
+  },
+  {
+    title: 'LegalLens',
+    year: 2025,
+    tag: 'Gen AI',
+    description:
+      'A privacy-first assistant that reads contracts and agreements, explains them and warns you about risky clauses, grounded in Indian law.',
+    points: [
+      'Upload or scan a contract and get instant clause-level explanations and real-time risk alerts.',
+      'Grounded in Indian law and official government legal dictionaries, with multilingual explanations.',
+      'Built on Google Cloud with secure document handling end to end.',
+    ],
+    tech: ['Google Cloud', 'Gemini', 'MCP', 'Knowledge Graphs'],
+    links: { github: gh('DocEase') },
+    image: '/legallens.jpg',
+    imageBg: '#f6f6f6',
+  },
+  {
+    title: 'Malware Classification System',
+    year: 2026,
+    tag: 'Distributed ML',
+    description: 'A distributed pipeline that classifies malware from raw assembly and byte files at scale.',
+    points: [
+      'Processes 177.51 GB on Spark and HDFS, about 4× faster across four executors.',
+      'Parallel TF-IDF and n-gram features over opcodes and bytes, 1,783 features stored in Parquet.',
+      'Two-level XGBoost ensemble reaching 98.28% accuracy and 0.9784 F1.',
+    ],
+    tech: ['Apache Spark', 'PySpark', 'Hadoop HDFS', 'YARN', 'Parquet', 'XGBoost'],
+    links: { github: gh('Malware-Classification-System-') },
+    image: '/covers/malware-classification-system.svg',
+  },
+  {
+    title: 'Naalithazh AI',
+    year: 2026,
+    tag: 'Gen AI',
+    description: 'An AI-native news platform that makes news personal, interactive and explorable.',
+    points: [
+      'Personalised feed built from viewed articles, searches and engagement patterns.',
+      'RAG and agentic workflows let readers question and explore stories instead of just reading them.',
+      'Built by Team Tensor Troops for the Economic Times Hackathon.',
+    ],
+    tech: ['Python', 'Next.js', 'TypeScript', 'RAG', 'LLMs'],
+    links: { github: gh('Naalithazh-AI-backend') },
+    image: '/covers/naalithazh-ai.svg',
+  },
+  {
+    title: 'RiVER-DB',
+    year: 2026,
+    tag: 'Reinforcement Learning',
+    description: 'An LLM-driven reinforcement-learning agent that autonomously tunes PostgreSQL configuration.',
+    points: [
+      'Each step restores a dvdrental snapshot, applies a validated tuning action and benchmarks a real pgbench workload.',
+      'Scores transitions with normalised raw and rank-calibrated rewards.',
+      'Pluggable inference adapters for Qwen and GLM policies.',
+    ],
+    tech: ['Python', 'PostgreSQL', 'pgbench', 'Reinforcement Learning', 'Docker'],
+    links: { github: gh('pg-autotune-rl') },
+    image: '/covers/river-db.svg',
+  },
+  {
+    title: 'FraudShield AI',
+    year: 2025,
+    tag: 'Graph RAG',
+    description: 'An agentic fraud-detection system that reasons over transaction knowledge graphs with Graph RAG.',
+    points: [
+      'Agents query a transaction knowledge graph in real time for fraud insights.',
+      'Learns and updates fraud patterns as new transactions arrive.',
+      'Visualises suspicious transaction networks with NetworkX.',
+    ],
+    tech: ['Python', 'Graph RAG', 'ArangoDB', 'NetworkX', 'DeepSeek'],
+    links: { github: gh('FraudShield-AI') },
+    image: '/covers/fraudshield-ai.svg',
+  },
+  {
+    title: 'Redrob Candidate Ranker',
+    year: 2026,
+    tag: 'Learning to Rank',
+    description: 'Surfaces the 100 best-fit candidates from 100,000 profiles, quickly, explainably and resistant to inflated resumes.',
+    points: [
+      'Ranks a 100K-profile pool against a single job description.',
+      'Looks past keyword stuffing to signals that are hard to game.',
+      'Live demo on Hugging Face Spaces.',
+    ],
+    tech: ['Python', 'Embeddings', 'Learning to Rank'],
+    links: { github: gh('resumeranker'), live: 'https://huggingface.co/spaces/SajeevSenthil/redrob_ranker' },
+    image: '/covers/redrob-candidate-ranker.svg',
+  },
+  {
+    title: 'Slack AI Data Bot',
+    year: 2026,
+    tag: 'Text-to-SQL',
+    description: 'Ask business questions in Slack and get answers straight from the database.',
+    points: [
+      'Converts natural language to SQL with LangChain and Gemini, runs it on PostgreSQL and replies in-thread.',
+      'CSV export and chart generation from Slack message actions.',
+      'Scheduled report delivery through n8n, with LRU caching for repeated prompts.',
+    ],
+    tech: ['FastAPI', 'LangChain', 'Gemini', 'PostgreSQL', 'n8n', 'Slack API'],
+    links: { github: gh('slack-data-bot') },
+    image: '/covers/slack-ai-data-bot.svg',
+  },
+  {
+    title: 'Law Firm Platform',
+    year: 2026,
+    tag: 'Full Stack',
+    description: 'A full-stack platform for a law firm: cases, appointments, documents and payments.',
+    points: [
+      'Role-based client and administrator portals for case management, scheduling and document tracking.',
+      'Razorpay payment integration.',
+      'Automated Email, WhatsApp and Messenger workflows with n8n.',
+    ],
+    tech: ['Next.js', 'Supabase', 'Razorpay', 'n8n'],
+    image: '/covers/law-firm-platform.svg',
+  },
+  {
+    title: 'QuickMove',
+    year: 2026,
+    tag: 'Workflow Automation',
+    description: 'Automates broker allocation for a city-relocation service that ran on WhatsApp and spreadsheets.',
+    points: [
+      'Reads a customer requirement document and extracts what the customer needs.',
+      'Matches and shortlists brokers automatically, replacing manual search and outreach.',
+      'Tracks responses end to end so the ops team can scale.',
+    ],
+    tech: ['TypeScript', 'Next.js', 'LLMs'],
+    links: { github: gh('quickmove'), live: 'https://quickmove-theta.vercel.app' },
+    image: '/covers/quickmove.svg',
+  },
+  {
+    title: 'SHL Assessment Recommender',
+    year: 2026,
+    tag: 'RAG',
+    description: 'A conversational recommender that suggests hiring assessments from the SHL catalogue.',
+    points: [
+      'Stateless agent that clarifies recruiting intent before recommending.',
+      'Retrieves from a local FAISS index built on the official catalogue, with strict deterministic guardrails.',
+      'Deployed as a FastAPI service on Hugging Face Spaces.',
+    ],
+    tech: ['FastAPI', 'FAISS', 'LLMs', 'Hugging Face'],
+    links: { github: gh('recommendation-system'), live: 'https://sajeevsenthil-shl-recommender.hf.space/docs' },
+    image: '/covers/shl-assessment-recommender.svg',
+  },
+  {
+    title: 'AI DDR Report Generator',
+    year: 2026,
+    tag: 'Gen AI',
+    description: 'Turns property inspection and thermal reports into a single evidence-based diagnosis report.',
+    points: [
+      'Parses inspection and thermal PDFs, then links damaged areas to their source defects and thermal evidence.',
+      'n8n orchestrates the flow; a deployed FastAPI backend handles extraction, reasoning and report writing.',
+      'Reads inputs from and writes final reports to Google Drive.',
+    ],
+    tech: ['FastAPI', 'n8n', 'LLMs', 'Google Drive API'],
+    links: { github: gh('ai-ddr-report-generator') },
+    image: '/covers/ai-ddr-report-generator.svg',
+  },
+  {
+    title: 'ParkFlow AI',
+    year: 2026,
+    tag: 'Geospatial ML',
+    description: 'Predicts and helps mitigate parking-induced traffic disruption in Bengaluru.',
+    points: [
+      'Detects where and when illegal-parking violations cluster across the city.',
+      'Quantifies how much each violation hurts traffic flow.',
+      'Ranks zones so enforcement can be prioritised, presented as a live dashboard.',
+    ],
+    tech: ['Python', 'Streamlit', 'Geospatial ML'],
+    links: { github: gh('ParkFlow-AI'), live: 'https://parkflow-ai.streamlit.app/' },
+    image: '/covers/parkflow-ai.svg',
+  },
+  {
+    title: 'DNA-XAI',
+    year: 2026,
+    tag: 'Explainable AI',
+    description: 'Explainable promoter and transcription-factor binding-site prediction with DNABERT-2.',
+    points: [
+      'Compares full fine-tuning against LoRA, 4-bit QLoRA and custom bottleneck adapters.',
+      'Explains predictions at base-level resolution with SHAP and LIME.',
+      'Grounds explanations in JASPAR position weight matrices.',
+    ],
+    tech: ['PyTorch', 'DNABERT-2', 'PEFT', 'SHAP', 'LIME'],
+    links: { github: gh('dna-xai') },
+    image: '/covers/dna-xai.svg',
+  },
+  {
+    title: 'Edge Leaf-Disease Detection',
+    year: 2026,
+    tag: 'Knowledge Distillation',
+    description: 'A knowledge-distilled vision model that diagnoses plant disease on edge devices and explains what to do next.',
+    points: [
+      'MobileNetV2 student distilled from a high-capacity teacher for low-FLOPs inference.',
+      'Predicted disease and confidence feed a language model that gives farming guidance.',
+    ],
+    tech: ['PyTorch', 'MobileNetV2', 'Knowledge Distillation', 'LLMs'],
+    links: { github: gh('knowledge-distillation-for-edge-leaf-disease-detection') },
+    image: '/covers/edge-leaf-disease-detection.svg',
+  },
+  {
+    title: 'Multilingual Offensive Language Detection',
+    year: 2026,
+    tag: 'Fine-Tuning',
+    description: 'Detecting offensive language in Malayalam and Tamil text.',
+    points: [
+      'Fine-tunes MuRIL, a model built for Indian languages.',
+      'Compares standard fine-tuning, LoRA and QLoRA for accuracy and efficiency.',
+    ],
+    tech: ['PyTorch', 'MuRIL', 'LoRA', 'QLoRA'],
+    links: { github: gh('Multilingual-Offensive-Language-Detection') },
+    image: '/covers/multilingual-offensive-language-detection.svg',
+  },
+  {
+    title: 'RF Signal Classification',
+    year: 2025,
+    tag: 'Signal Processing',
+    description: 'Deep-learning modulation classification with a live wireless transmission simulation.',
+    points: [
+      'CLDNN trained on RadioML 2016.10A classifies modulation schemes from I/Q data.',
+      'Generates and transmits synthetic signals between devices over UDP in real time.',
+      'Published in IRO Journal on Sustainable Wireless Systems.',
+    ],
+    tech: ['Python', 'TensorFlow', 'CLDNN', 'Signal Processing'],
+    links: { github: gh('RF-signal-classification-and-communication-using-DL') },
+    image: '/covers/rf-signal-classification.svg',
+  },
+  {
+    title: 'VoiceAble',
+    year: 2025,
+    tag: 'Gen AI',
+    description: 'Speak or type a need and VoiceAble generates an accessible digital tool in seconds, no code required.',
+    points: [
+      'Turns a description like "a voice-controlled daily planner" into a working accessible tool.',
+      'Voice input end to end, built for users without technical knowledge.',
+    ],
+    tech: ['TypeScript', 'LLMs', 'Web Speech API'],
+    links: { github: gh('VoiceAble') },
+    image: '/covers/voiceable.svg',
+  },
+  {
+    title: 'Code Explainer',
+    year: 2025,
+    tag: 'Developer Tools',
+    description: 'A VS Code extension that explains selected code point by point and keeps the explanations as notes.',
+    points: [
+      'Select code, get a pointwise LLM explanation from a Python backend.',
+      'Explanations are saved as editable notes in a sidebar webview.',
+    ],
+    tech: ['JavaScript', 'VS Code API', 'Python', 'LLMs'],
+    links: { github: gh('CodeExplainer-VS-Code-Extension') },
+    image: '/code.png',
+    imageBg: '#15181c',
+  },
+  {
+    title: 'AI Commons Governance',
+    year: 2026,
+    tag: 'Multi-Agent',
+    description: 'Can an LLM govern a shared resource better than a rule? A simulation of ten self-interested agents.',
+    points: [
+      'Ten agents harvest from a shared field while a policymaker sets a tax each round.',
+      'Compares a control-based rule policy against an LLM-based policy on long-run field health.',
+      'Penalties and redistribution model the tragedy of the commons.',
+    ],
+    tech: ['Python', 'LLMs', 'Agent-Based Simulation'],
+    links: { github: gh('ai-commons-governance') },
+    image: '/covers/ai-commons-governance.svg',
+  },
+  {
+    title: 'IETE Amrita SF Website',
+    year: 2025,
+    tag: 'Full Stack',
+    description: 'The official website of the IETE Amrita Student Forum.',
+    points: [
+      'Showcases projects, events, verticals and achievements.',
+      'Links out to CP leaderboards, testimonials and the blog.',
+    ],
+    tech: ['Next.js', 'JavaScript'],
+    links: { github: gh('IETE-AmritaSF-Website'), live: 'https://avvsf.ietecbe.org/' },
+    image: '/iete.png',
+    imageBg: '#17264d',
+  },
+  {
+    title: 'Compound Machine Fault Diagnosis',
+    year: 2025,
+    tag: 'Deep Learning',
+    description: 'A comparative study of neural network architectures for diagnosing compound machine faults.',
+    // TODO(sajeev): 2–3 points (README has none)
+    points: [],
+    tech: ['Python', 'PyTorch', 'CNN', 'LSTM'],
+    links: { github: gh('Comparative-Study-of-Neural-Networks-for-Compound-Machine-Fault-Diagnosis') },
+    image: '/covers/compound-machine-fault-diagnosis.svg',
+  },
+  {
+    title: 'Crop Health Rover',
+    year: 2025,
+    tag: 'Computer Vision',
+    description: 'An agricultural rover that maps a field in 3D and flags unhealthy crops.',
+    points: ['3D field mapping from the rover.', 'MobileNetV2-SSD detector for crop health status.'],
+    tech: ['Python', 'MobileNetV2-SSD', 'Robotics'],
+    links: { github: gh('Crop-Health-Detection-and-3D-mapping') },
+    image: '/covers/crop-health-rover.svg',
+  },
+  {
+    title: 'Defect Detection with CNNs',
+    year: 2024,
+    tag: 'Computer Vision',
+    description: 'A convolutional classifier that spots defective objects from images.',
+    points: [
+      'Preprocessing and normalisation, then a convolution–pooling–dense binary classifier.',
+      'Trained with Adam and binary cross-entropy and evaluated on a held-out test set.',
+    ],
+    tech: ['TensorFlow', 'Keras', 'CNN'],
+    links: { github: gh('Anomaly-Detection-using-CNN') },
+    image: '/covers/defect-detection-with-cnns.svg',
+  },
+  {
+    title: 'AIoT Pet Classifier',
+    year: 2024,
+    tag: 'Edge AI',
+    description: 'One cat-vs-dog model shipped three ways: Docker web app, Flutter + Flask on Cloud Run, and on-device TFLite.',
+    points: [
+      'Dockerised web app for browser uploads.',
+      'Flutter client calling a Flask classifier deployed on Google Cloud Run.',
+      'Fully on-device Flutter app using TensorFlow Lite.',
+    ],
+    tech: ['Docker', 'Flask', 'Flutter', 'TFLite', 'Google Cloud Run'],
+    links: { github: gh('Docker-Pet-Classifier') },
+    image: '/covers/aiot-pet-classifier.svg',
+  },
+  {
+    title: 'Real-Time Chat',
+    year: 2024,
+    tag: 'Full Stack',
+    description: 'A lightweight real-time group chat with private messages and media sharing.',
+    points: [
+      'Instant group messaging plus private messages via \\username tags.',
+      'Media file sharing inside the chat.',
+    ],
+    tech: ['WebSockets', 'Node.js', 'Firebase'],
+    links: { github: gh('Real-Time-Chat-Application') },
+    image: '/chatapp.png',
+    imageBg: '#f5f6f6',
+  },
+  {
+    title: 'Post-Quantum Hybrid Cryptography',
+    year: 2026,
+    tag: 'Cryptography',
+    description: 'A benchmarking framework for the cost of migrating from classical to quantum-resistant cryptography.',
+    points: [
+      'Hybrid KEM + DEM model pairing AES with lattice-based post-quantum key exchange.',
+      'Measures key generation, encapsulation and data encryption against RSA and ECC.',
+    ],
+    tech: ['C++', 'AES', 'Lattice Cryptography'],
+    links: { github: gh('Quantum-Resistant-Hybrid-Cryptography-Model-') },
+    image: '/covers/post-quantum-hybrid-cryptography.svg',
+  },
+  {
+    title: 'Network Protocol Validator',
+    year: 2025,
+    tag: 'Automata Theory',
+    description: 'Validating network formats with automata theory.',
+    points: [
+      'Pushdown-automaton JSON/HTTP validator that catches structural and value errors.',
+      'Finite-state-machine validator for Cisco configurations driven by YAML rules.',
+    ],
+    tech: ['Go', 'Automata Theory'],
+    links: { github: gh('Network-Protocol-Validator-using-Automata') },
+    image: '/covers/network-protocol-validator.svg',
+  },
+  {
+    title: 'Monte Carlo vs Importance Sampling',
+    year: 2025,
+    tag: 'Simulation',
+    description: 'A reproducible comparison of rare-event estimators for aircraft take-off risk.',
+    points: [
+      'Standard Monte Carlo against advanced importance sampling on an angle-of-attack risk metric.',
+      'Same physics model, threshold and sample sizes for a fair comparison.',
+    ],
+    tech: ['Python', 'NumPy', 'Jupyter'],
+    links: { github: gh('Monte-Carlo-Simulation') },
+    image: '/covers/monte-carlo-vs-importance-sampling.svg',
+  },
+  {
+    title: 'Optimized Flight Route Finder',
+    year: 2024,
+    tag: 'Graph Algorithms',
+    description: 'Dijkstra-based shortest routes between 89 domestic airports in India.',
+    points: [
+      'Fastest direct routes and best stopover routes from a hand-curated travel-time dataset.',
+      'Tracks recently queried routes.',
+    ],
+    tech: ['C++', 'Graphs', 'Dijkstra'],
+    links: { github: gh('Optimized-Flight-Route-Finder') },
+    image: '/covers/optimized-flight-route-finder.svg',
+  },
+  {
+    title: 'The Classic Snake Game',
+    year: 2024,
+    tag: 'Systems',
+    description: 'Snake written in Jack and compiled down to VM code on the nand2tetris stack.',
+    points: [
+      'Game logic, collisions and obstacles in the Jack language.',
+      'Custom pseudo-random generator for food placement.',
+    ],
+    tech: ['Jack', 'nand2tetris'],
+    links: { github: gh('The-Classic-Snake-Game') },
+    image: '/covers/the-classic-snake-game.svg',
+  },
+];
+
+/** every tag in use, in first-seen order */
+export const TAGS = Array.from(new Set(projects.map((p) => p.tag)));
