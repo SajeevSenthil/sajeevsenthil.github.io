@@ -2,14 +2,14 @@ import { slug, type Project } from '@/content/projects';
 import Figure from './Figure';
 
 export default function ProjectCard({ project, number }: { project: Project; number: number }) {
-  const { title, year, tag, description, points, tech, links, image, imageBg, award } = project;
+  const { title, year, tags, description, points, tech, links, image, imageBg, award } = project;
 
   return (
     <article
       id={slug(title)}
       className="group flex h-full scroll-mt-28 flex-col rounded-lg border border-fg/15 bg-white p-3 transition-colors duration-500 hover:border-accent/30 hover:bg-gradient-to-br hover:from-[#f5f3ff] hover:to-white target:border-accent"
     >
-      <Figure src={image} background={imageBg} alt={`${title} preview`} title={title} caption={tag} number={number} />
+      <Figure src={image} background={imageBg} alt={`${title} preview`} title={title} caption={tags[0]} number={number} />
 
       <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
         <div className="flex items-baseline justify-between gap-4">
@@ -17,11 +17,13 @@ export default function ProjectCard({ project, number }: { project: Project; num
           <span className="shrink-0 text-[0.8rem] text-fg/75">{year}</span>
         </div>
 
-        <p className="mt-3">
-          <span className="rounded-full border border-fg/15 px-2.5 py-0.5 text-[0.8rem] text-fg/75">
-            {tag}
-          </span>
-        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {tags.map((t) => (
+            <li key={t} className="rounded-full border border-fg/15 px-2.5 py-0.5 text-[0.8rem] text-fg/75">
+              {t}
+            </li>
+          ))}
+        </ul>
 
         {award && <p className="mt-3 text-sm font-semibold text-accent">{award}</p>}
 

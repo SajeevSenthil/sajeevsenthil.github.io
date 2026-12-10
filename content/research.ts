@@ -16,6 +16,8 @@ export type Publication = {
 };
 
 // TODO(sajeev): paper links, author lists, optionally a figure from each paper
+export const scholar = 'https://scholar.google.com/citations?user=bO69AbYAAAAJ&hl=en';
+
 export const publications: Publication[] = [
   {
     title:

@@ -1,12 +1,12 @@
 export const headline = ['From research', 'to reality.'];
 
 export const intro =
-  "I'm a final-year Computer Science (AI) student at Amrita Vishwa Vidyapeetham. I solve maths for fun, and I like AI for the same reason: there is always a “why and how does this work?” underneath.";
+  "I'm a final-year Computer Science (AI) student at Amrita Vishwa Vidyapeetham. I solve problems for fun, and I like AI for the same reason: there is always a “why and how does this work?” underneath.";
 
 export const focus = [
   'Agentic AI, LLMs and RAG',
   'Applied machine learning and deep learning',
-  'Backend engineering, distributed systems and cloud',
+  'Backend engineering, system design, cloud and infrastructure',
 ];
 
 export const notes = [

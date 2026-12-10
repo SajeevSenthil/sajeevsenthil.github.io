@@ -15,14 +15,14 @@ const SORTS: { id: Sort; label: string }[] = [
 
 // numbers follow the curated order and stay fixed whatever the filter
 const numbered = projects.map((p, i) => ({ project: p, number: i + 1 }));
-const tagCounts = new Map(TAGS.map((t) => [t, projects.filter((p) => p.tag === t).length]));
+const tagCounts = new Map(TAGS.map((t) => [t, projects.filter((p) => p.tags.includes(t)).length]));
 
 export default function ProjectGrid() {
   const [tag, setTag] = useState('all');
   const [sort, setSort] = useState<Sort>('curated');
 
   const shown = useMemo(() => {
-    const filtered = tag === 'all' ? numbered : numbered.filter(({ project }) => project.tag === tag);
+    const filtered = tag === 'all' ? numbered : numbered.filter(({ project }) => project.tags.includes(tag));
     if (sort === 'curated') return filtered;
     return [...filtered].sort((a, b) => {
       if (sort === 'az') return a.project.title.localeCompare(b.project.title);

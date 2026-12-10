@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PageHeader, { Section } from '@/components/PageHeader';
-import { ongoing, publications, researchIntro, researchThemes } from '@/content/research';
+import { ongoing, publications, researchIntro, researchThemes, scholar } from '@/content/research';
 
 export const metadata: Metadata = { title: 'Research' };
 
@@ -24,6 +24,16 @@ export default function Research() {
       </Section>
 
       <Section label="Publications">
+        <a
+          href={scholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-fg/15 bg-white px-4 py-2 text-sm font-semibold text-fg transition-colors hover:border-accent/40 hover:text-accent"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/googlescholar.svg" alt="" width={18} height={18} className="h-[1.125rem] w-[1.125rem]" />
+          Google Scholar profile <span aria-hidden>↗</span>
+        </a>
         <ol className="space-y-12">
           {publications.map((p) => (
             <li key={p.title} className="group grid gap-6 md:grid-cols-[14rem_1fr]">

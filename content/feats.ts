@@ -20,6 +20,7 @@ export const hackathons: Hackathon[] = [
       'The hackathon set a Guinness World Record for the most participants: 50,000+ developers and 9,000+ teams, narrowed to 700 finalists for a 30-hour in-person finale at BIEC, Bengaluru. Team Tensor Troops built Raseed, a multi-agent receipt assistant, and won the Breakthrough Concept Award in its problem statement as the only student team in that track.',
     project: 'Raseed',
     image: '/google_hack.jpeg',
+    imagePosition: 'center 70%',
   },
   {
     event: 'Gen AI × Gender Tech Hackathon',

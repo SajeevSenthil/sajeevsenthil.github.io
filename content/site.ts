@@ -14,11 +14,12 @@ export const nav = [
   { href: '/research/', label: 'Research' },
 ] as const;
 
-export const contacts = [
+/** copy: no profile URL exists for a username, so the icon copies it instead */
+export const contacts: { label: string; icon: string; href?: string; copy?: string }[] = [
   { label: 'Email', icon: 'mail', href: 'mailto:sajeevs0706@gmail.com' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/sajeev-senthil-35814a2b8/' },
   { label: 'GitHub', icon: 'github', href: 'https://github.com/SajeevSenthil' },
   { label: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/totallynotsajeev/' },
-  { label: 'CodeChef', icon: 'codechef', href: 'https://www.codechef.com/users/sajeev_senthil' },
+  { label: 'Discord', icon: 'discord', copy: 'sajeev0107' },
   { label: 'Résumé', icon: 'file', href: site.resume },
-] as const;
+];

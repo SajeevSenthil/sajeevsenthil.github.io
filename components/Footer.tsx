@@ -1,4 +1,8 @@
 import { contacts, site } from '@/content/site';
+import CopyHandle from './CopyHandle';
+
+const iconButton =
+  'flex h-10 w-10 items-center justify-center rounded-full text-[#5f6368] transition-colors hover:bg-white hover:text-accent sm:h-11 sm:w-11';
 
 /** Sign-off on every page: the two hands, one line, and quiet links. */
 export default function Footer() {
@@ -20,16 +24,22 @@ export default function Footer() {
         <ul className="mt-12 flex flex-wrap justify-center gap-1 sm:gap-2">
           {contacts.map((c) => (
             <li key={c.label}>
-              <a
-                href={c.href}
-                target={c.href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                aria-label={c.label}
-                title={c.label}
-                className="flex h-10 w-10 items-center sm:h-11 sm:w-11 justify-center rounded-full text-[#5f6368] transition-colors hover:bg-white hover:text-accent"
-              >
-                <Icon name={c.icon} />
-              </a>
+              {c.copy ? (
+                <CopyHandle label={c.label} handle={c.copy} className={iconButton}>
+                  <Icon name={c.icon} />
+                </CopyHandle>
+              ) : (
+                <a
+                  href={c.href}
+                  target={c.href?.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  aria-label={c.label}
+                  title={c.label}
+                  className={iconButton}
+                >
+                  <Icon name={c.icon} />
+                </a>
+              )}
             </li>
           ))}
         </ul>

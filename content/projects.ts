@@ -5,8 +5,8 @@ export const slug = (title: string) =>
 export type Project = {
   title: string;
   year: number;
-  /** the one technique at the heart of the project */
-  tag: string;
+  /** techniques at the heart of the project; the first is the main one */
+  tags: string[];
   description: string;
   points: string[];
   tech: string[];
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     title: 'Raseed',
     year: 2025,
     award: 'Breakthrough Concept Award, Google Agentic AI Day',
-    tag: 'Agentic AI',
+    tags: ['Agentic AI'],
     description:
       'A multimodal receipt assistant that turns any receipt into structured data, a spending knowledge graph and a Google Wallet pass.',
     points: [
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     title: 'LegalSphere',
     year: 2024,
     award: '3rd Place, Gen AI × Gender Tech Hackathon',
-    tag: 'RAG',
+    tags: ['RAG'],
     description:
       'A voice-first legal assistant that helps women in India understand their rights in their own language.',
     points: [
@@ -60,7 +60,7 @@ export const projects: Project[] = [
   {
     title: 'GuruSetu',
     year: 2026,
-    tag: 'Graph RAG',
+    tags: ['Graph RAG'],
     description:
       'An academic talent marketplace that matches students with faculty mentors by the meaning of their research skills, not keywords.',
     points: [
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     title: 'Multilingual Business Entity Resolution',
     year: 2026,
     award: 'AIR 132, Amazon ML Challenge 2026',
-    tag: 'Entity Resolution',
+    tags: ['Machine Learning', 'Fine-Tuning'],
     description: 'Finding the same business across 10M noisy records in the US, India and France.',
     points: [
       'Matched 1.73M businesses against 10M records with TF-IDF and fine-tuned multilingual embeddings at 99.88% holdout recall.',
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     title: 'GraphStrike',
     year: 2026,
     award: 'Finalist, Meta OpenEnv Hackathon',
-    tag: 'Reinforcement Learning',
+    tags: ['Reinforcement Learning'],
     description:
       'A reinforcement-learning environment where an LLM agent investigates a social network and flags coordinated fake accounts.',
     points: [
@@ -107,7 +107,7 @@ export const projects: Project[] = [
   {
     title: 'AmEx Vault',
     year: 2026,
-    tag: 'RAG',
+    tags: ['RAG'],
     description:
       'A card-benefit activation engine that turns passive card benefits into proactive protection: benefit passes, lifecycle monitoring and grounded claim help.',
     points: [
@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     title: 'PayPool',
     year: 2026,
-    tag: 'Full Stack',
+    tags: ['Full Stack'],
     description:
       'A group-buying platform where independent shops pool wholesale orders, while each keeps control of its own price limit and payment.',
     points: [
@@ -138,7 +138,7 @@ export const projects: Project[] = [
   {
     title: 'StudyHelper',
     year: 2025,
-    tag: 'Multi-Agent',
+    tags: ['Multi-Agent'],
     description: 'A multi-agent study platform that summarises notes, generates quizzes and tracks progress.',
     points: [
       'Upload documents for AI summaries, or generate quizzes from a document or a topic.',
@@ -153,7 +153,7 @@ export const projects: Project[] = [
   {
     title: 'LegalLens',
     year: 2025,
-    tag: 'Gen AI',
+    tags: ['Gen AI'],
     description:
       'A privacy-first assistant that reads contracts and agreements, explains them and warns you about risky clauses, grounded in Indian law.',
     points: [
@@ -169,7 +169,7 @@ export const projects: Project[] = [
   {
     title: 'Malware Classification System',
     year: 2026,
-    tag: 'Distributed ML',
+    tags: ['Distributed ML'],
     description: 'A distributed pipeline that classifies malware from raw assembly and byte files at scale.',
     points: [
       'Processes 177.51 GB on Spark and HDFS, about 4× faster across four executors.',
@@ -183,7 +183,7 @@ export const projects: Project[] = [
   {
     title: 'Naalithazh AI',
     year: 2026,
-    tag: 'Gen AI',
+    tags: ['Gen AI'],
     description: 'An AI-native news platform that makes news personal, interactive and explorable.',
     points: [
       'Personalised feed built from viewed articles, searches and engagement patterns.',
@@ -197,7 +197,7 @@ export const projects: Project[] = [
   {
     title: 'RiVER-DB',
     year: 2026,
-    tag: 'Reinforcement Learning',
+    tags: ['Reinforcement Learning'],
     description: 'An LLM-driven reinforcement-learning agent that autonomously tunes PostgreSQL configuration.',
     points: [
       'Each step restores a dvdrental snapshot, applies a validated tuning action and benchmarks a real pgbench workload.',
@@ -211,7 +211,7 @@ export const projects: Project[] = [
   {
     title: 'FraudShield AI',
     year: 2025,
-    tag: 'Graph RAG',
+    tags: ['Graph RAG'],
     description: 'An agentic fraud-detection system that reasons over transaction knowledge graphs with Graph RAG.',
     points: [
       'Agents query a transaction knowledge graph in real time for fraud insights.',
@@ -225,7 +225,7 @@ export const projects: Project[] = [
   {
     title: 'Redrob Candidate Ranker',
     year: 2026,
-    tag: 'Learning to Rank',
+    tags: ['Learning to Rank', 'Recommendation System'],
     description: 'Surfaces the 100 best-fit candidates from 100,000 profiles, quickly, explainably and resistant to inflated resumes.',
     points: [
       'Ranks a 100K-profile pool against a single job description.',
@@ -239,7 +239,7 @@ export const projects: Project[] = [
   {
     title: 'Slack AI Data Bot',
     year: 2026,
-    tag: 'Text-to-SQL',
+    tags: ['Text-to-SQL'],
     description: 'Ask business questions in Slack and get answers straight from the database.',
     points: [
       'Converts natural language to SQL with LangChain and Gemini, runs it on PostgreSQL and replies in-thread.',
@@ -253,7 +253,7 @@ export const projects: Project[] = [
   {
     title: 'Law Firm Platform',
     year: 2026,
-    tag: 'Full Stack',
+    tags: ['Full Stack'],
     description: 'A full-stack platform for a law firm: cases, appointments, documents and payments.',
     points: [
       'Role-based client and administrator portals for case management, scheduling and document tracking.',
@@ -266,7 +266,7 @@ export const projects: Project[] = [
   {
     title: 'QuickMove',
     year: 2026,
-    tag: 'Workflow Automation',
+    tags: ['Workflow Automation'],
     description: 'Automates broker allocation for a city-relocation service that ran on WhatsApp and spreadsheets.',
     points: [
       'Reads a customer requirement document and extracts what the customer needs.',
@@ -280,7 +280,7 @@ export const projects: Project[] = [
   {
     title: 'SHL Assessment Recommender',
     year: 2026,
-    tag: 'RAG',
+    tags: ['RAG'],
     description: 'A conversational recommender that suggests hiring assessments from the SHL catalogue.',
     points: [
       'Stateless agent that clarifies recruiting intent before recommending.',
@@ -294,7 +294,7 @@ export const projects: Project[] = [
   {
     title: 'AI DDR Report Generator',
     year: 2026,
-    tag: 'Gen AI',
+    tags: ['Gen AI'],
     description: 'Turns property inspection and thermal reports into a single evidence-based diagnosis report.',
     points: [
       'Parses inspection and thermal PDFs, then links damaged areas to their source defects and thermal evidence.',
@@ -308,7 +308,7 @@ export const projects: Project[] = [
   {
     title: 'ParkFlow AI',
     year: 2026,
-    tag: 'Geospatial ML',
+    tags: ['Geospatial ML'],
     description: 'Predicts and helps mitigate parking-induced traffic disruption in Bengaluru.',
     points: [
       'Detects where and when illegal-parking violations cluster across the city.',
@@ -322,7 +322,7 @@ export const projects: Project[] = [
   {
     title: 'DNA-XAI',
     year: 2026,
-    tag: 'Explainable AI',
+    tags: ['Explainable AI'],
     description: 'Explainable promoter and transcription-factor binding-site prediction with DNABERT-2.',
     points: [
       'Compares full fine-tuning against LoRA, 4-bit QLoRA and custom bottleneck adapters.',
@@ -336,7 +336,7 @@ export const projects: Project[] = [
   {
     title: 'Edge Leaf-Disease Detection',
     year: 2026,
-    tag: 'Knowledge Distillation',
+    tags: ['Knowledge Distillation'],
     description: 'A knowledge-distilled vision model that diagnoses plant disease on edge devices and explains what to do next.',
     points: [
       'MobileNetV2 student distilled from a high-capacity teacher for low-FLOPs inference.',
@@ -349,7 +349,7 @@ export const projects: Project[] = [
   {
     title: 'Multilingual Offensive Language Detection',
     year: 2026,
-    tag: 'Fine-Tuning',
+    tags: ['Fine-Tuning'],
     description: 'Detecting offensive language in Malayalam and Tamil text.',
     points: [
       'Fine-tunes MuRIL, a model built for Indian languages.',
@@ -362,7 +362,7 @@ export const projects: Project[] = [
   {
     title: 'RF Signal Classification',
     year: 2025,
-    tag: 'Signal Processing',
+    tags: ['Signal Processing'],
     description: 'Deep-learning modulation classification with a live wireless transmission simulation.',
     points: [
       'CLDNN trained on RadioML 2016.10A classifies modulation schemes from I/Q data.',
@@ -376,7 +376,7 @@ export const projects: Project[] = [
   {
     title: 'VoiceAble',
     year: 2025,
-    tag: 'Gen AI',
+    tags: ['Gen AI'],
     description: 'Speak or type a need and VoiceAble generates an accessible digital tool in seconds, no code required.',
     points: [
       'Turns a description like "a voice-controlled daily planner" into a working accessible tool.',
@@ -389,7 +389,7 @@ export const projects: Project[] = [
   {
     title: 'Code Explainer',
     year: 2025,
-    tag: 'Developer Tools',
+    tags: ['Developer Tools'],
     description: 'A VS Code extension that explains selected code point by point and keeps the explanations as notes.',
     points: [
       'Select code, get a pointwise LLM explanation from a Python backend.',
@@ -403,7 +403,7 @@ export const projects: Project[] = [
   {
     title: 'AI Commons Governance',
     year: 2026,
-    tag: 'Multi-Agent',
+    tags: ['Multi-Agent'],
     description: 'Can an LLM govern a shared resource better than a rule? A simulation of ten self-interested agents.',
     points: [
       'Ten agents harvest from a shared field while a policymaker sets a tax each round.',
@@ -417,7 +417,7 @@ export const projects: Project[] = [
   {
     title: 'IETE Amrita SF Website',
     year: 2025,
-    tag: 'Full Stack',
+    tags: ['Full Stack'],
     description: 'The official website of the IETE Amrita Student Forum.',
     points: [
       'Showcases projects, events, verticals and achievements.',
@@ -431,7 +431,7 @@ export const projects: Project[] = [
   {
     title: 'Compound Machine Fault Diagnosis',
     year: 2025,
-    tag: 'Deep Learning',
+    tags: ['Deep Learning'],
     description: 'A comparative study of neural network architectures for diagnosing compound machine faults.',
     // TODO(sajeev): 2–3 points (README has none)
     points: [],
@@ -442,7 +442,7 @@ export const projects: Project[] = [
   {
     title: 'Crop Health Rover',
     year: 2025,
-    tag: 'Computer Vision',
+    tags: ['Computer Vision'],
     description: 'An agricultural rover that maps a field in 3D and flags unhealthy crops.',
     points: ['3D field mapping from the rover.', 'MobileNetV2-SSD detector for crop health status.'],
     tech: ['Python', 'MobileNetV2-SSD', 'Robotics'],
@@ -452,7 +452,7 @@ export const projects: Project[] = [
   {
     title: 'Defect Detection with CNNs',
     year: 2024,
-    tag: 'Computer Vision',
+    tags: ['Computer Vision'],
     description: 'A convolutional classifier that spots defective objects from images.',
     points: [
       'Preprocessing and normalisation, then a convolution–pooling–dense binary classifier.',
@@ -465,7 +465,7 @@ export const projects: Project[] = [
   {
     title: 'AIoT Pet Classifier',
     year: 2024,
-    tag: 'Edge AI',
+    tags: ['Edge AI'],
     description: 'One cat-vs-dog model shipped three ways: Docker web app, Flutter + Flask on Cloud Run, and on-device TFLite.',
     points: [
       'Dockerised web app for browser uploads.',
@@ -479,7 +479,7 @@ export const projects: Project[] = [
   {
     title: 'Real-Time Chat',
     year: 2024,
-    tag: 'Full Stack',
+    tags: ['Full Stack'],
     description: 'A lightweight real-time group chat with private messages and media sharing.',
     points: [
       'Instant group messaging plus private messages via \\username tags.',
@@ -493,7 +493,7 @@ export const projects: Project[] = [
   {
     title: 'Post-Quantum Hybrid Cryptography',
     year: 2026,
-    tag: 'Cryptography',
+    tags: ['Cryptography'],
     description: 'A benchmarking framework for the cost of migrating from classical to quantum-resistant cryptography.',
     points: [
       'Hybrid KEM + DEM model pairing AES with lattice-based post-quantum key exchange.',
@@ -506,7 +506,7 @@ export const projects: Project[] = [
   {
     title: 'Network Protocol Validator',
     year: 2025,
-    tag: 'Automata Theory',
+    tags: ['Automata Theory'],
     description: 'Validating network formats with automata theory.',
     points: [
       'Pushdown-automaton JSON/HTTP validator that catches structural and value errors.',
@@ -519,7 +519,7 @@ export const projects: Project[] = [
   {
     title: 'Monte Carlo vs Importance Sampling',
     year: 2025,
-    tag: 'Simulation',
+    tags: ['Simulation'],
     description: 'A reproducible comparison of rare-event estimators for aircraft take-off risk.',
     points: [
       'Standard Monte Carlo against advanced importance sampling on an angle-of-attack risk metric.',
@@ -532,7 +532,7 @@ export const projects: Project[] = [
   {
     title: 'Optimized Flight Route Finder',
     year: 2024,
-    tag: 'Graph Algorithms',
+    tags: ['Graph Algorithms'],
     description: 'Dijkstra-based shortest routes between 89 domestic airports in India.',
     points: [
       'Fastest direct routes and best stopover routes from a hand-curated travel-time dataset.',
@@ -545,7 +545,7 @@ export const projects: Project[] = [
   {
     title: 'The Classic Snake Game',
     year: 2024,
-    tag: 'Systems',
+    tags: ['Systems'],
     description: 'Snake written in Jack and compiled down to VM code on the nand2tetris stack.',
     points: [
       'Game logic, collisions and obstacles in the Jack language.',
@@ -555,7 +555,37 @@ export const projects: Project[] = [
     links: { github: gh('The-Classic-Snake-Game') },
     image: '/covers/the-classic-snake-game.svg',
   },
+  {
+    title: 'Supply Chain Guardian',
+    year: 2026,
+    tags: ['Multi-Agent', 'Security'],
+    description:
+      'Audits the software supply chain of any repository, from its dependency list to a tested, human-approved fix.',
+    points: [
+      'Builds an SBOM and an evidence-backed dependency graph across npm, pip, Go, Maven, Cargo, Ruby, PHP and .NET.',
+      'Cross-checks two vulnerability scanners and ranks every finding by severity, exploitability, reachability and exposure, with a reason for each rank.',
+      'Five AI agents investigate the top risks; fixes go live only after a named person approves them and a sandbox rescan passes.',
+    ],
+    tech: ['Python', 'FastAPI', 'Gemini', 'Syft', 'Grype', 'OSV-Scanner', 'Docker'],
+    links: { github: gh('guardian-kit') },
+    image: '/covers/supply-chain-guardian.svg',
+  },
+  {
+    title: 'Graph-of-Thoughts Attack Investigation',
+    year: 2026,
+    tags: ['LLM Reasoning', 'Security'],
+    description:
+      'Tests whether chain, tree or graph reasoning helps an LLM rebuild a multi-stage cyberattack from raw host logs.',
+    points: [
+      'Reduces about a million log events per host to a candidate set and scores against 89 hand-verified attack steps across 5 attack scenarios.',
+      'Runs Llama 3.1 8B, Qwen 2.5 7B and Phi-4 locally with vLLM under identical inputs for every reasoning method.',
+      'Graph-of-Thoughts recovered 0.38 of attack events against 0.20 for Chain-of-Thought, at about twice the token cost.',
+    ],
+    tech: ['Python', 'vLLM', 'Llama 3.1', 'Qwen 2.5', 'Phi-4'],
+    links: { github: gh('graph-of-thoughts') },
+    image: '/covers/graph-of-thoughts-attack-investigation.svg',
+  },
 ];
 
 /** every tag in use, in first-seen order */
-export const TAGS = Array.from(new Set(projects.map((p) => p.tag)));
+export const TAGS = Array.from(new Set(projects.flatMap((p) => p.tags)));

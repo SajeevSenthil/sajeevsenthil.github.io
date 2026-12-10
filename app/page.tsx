@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Figure from '@/components/Figure';
 import Reveal from '@/components/Reveal';
-import { hero, keyProjects } from '@/content/home';
+import { hero, keyProjects, stats } from '@/content/home';
 import { hackathons } from '@/content/feats';
 import { projects, slug } from '@/content/projects';
 import { site } from '@/content/site';
@@ -51,6 +51,20 @@ export default function Home() {
         </figure>
       </section>
 
+      {/* ── Numbers ────────────────────────────────── */}
+      <section aria-label="At a glance" className="border-t border-fg/15 py-14 sm:py-20">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 100}>
+              <div className="flex flex-col-reverse items-center text-center">
+                <dt className="mx-auto mt-3 max-w-[14rem] text-sm leading-snug text-fg/75 sm:text-[0.95rem]">{s.label}</dt>
+                <dd className="name-gradient font-display text-[clamp(2.75rem,9vw,4.5rem)] leading-none tracking-[-0.03em]">{s.value}</dd>
+              </div>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+
       {/* ── Key work ───────────────────────────────── */}
       <Block id="work" title="Key Work" href="/projects/" more="All projects">
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -63,7 +77,7 @@ export default function Home() {
                   alt={`${p.title} preview`}
                   title={p.title}
                   number={i + 1}
-                  caption={p.tag}
+                  caption={p.tags[0]}
                 />
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-2xl leading-tight text-fg">{p.title}</h3>
